@@ -1,0 +1,188 @@
+"""Combined curriculum, achievement badge rules, and Practice Zone coding challenges."""
+
+from __future__ import annotations
+
+from .curriculum_part1 import MODULES_PART_1
+from .curriculum_part2 import MODULES_PART_2
+
+MODULES_DATA = MODULES_PART_1 + MODULES_PART_2
+
+LEVEL_TIERS = [
+    {"name": "Beginner", "min_xp": 0, "max_xp": 699, "description": "Building core coding confidence from scratch"},
+    {"name": "Intermediate", "min_xp": 700, "max_xp": 1999, "description": "Solving problems with loops, data structures, and functions"},
+    {"name": "Advanced", "min_xp": 2000, "max_xp": 999999, "description": "Mastering OOP, files, error handling, and real projects"},
+]
+
+BADGE_DEFINITIONS = [
+    {
+        "id": "first_line",
+        "title": "First Line of Python",
+        "description": "Completed your very first Python lesson!",
+        "icon": "sparkles",
+        "rule": "lessons_completed >= 1",
+    },
+    {
+        "id": "module_1",
+        "title": "Programming Explorer",
+        "description": "Finished Module 1: Introduction to Programming.",
+        "icon": "rocket",
+        "rule": "module_complete:m1",
+    },
+    {
+        "id": "variable_master",
+        "title": "Variable Master",
+        "description": "Finished Module 2: Python Fundamentals.",
+        "icon": "box",
+        "rule": "module_complete:m2",
+    },
+    {
+        "id": "operator_ninja",
+        "title": "Operator Ninja",
+        "description": "Finished Module 3: Operators.",
+        "icon": "calculator",
+        "rule": "module_complete:m3",
+    },
+    {
+        "id": "decision_maker",
+        "title": "Decision Maker",
+        "description": "Finished Module 4: Conditional Statements.",
+        "icon": "git-branch",
+        "rule": "module_complete:m4",
+    },
+    {
+        "id": "loop_explorer",
+        "title": "Loop Explorer",
+        "description": "Finished Module 5: Loops.",
+        "icon": "repeat",
+        "rule": "module_complete:m5",
+    },
+    {
+        "id": "data_architect",
+        "title": "Data Architect",
+        "description": "Finished Module 6: Data Structures.",
+        "icon": "layers",
+        "rule": "module_complete:m6",
+    },
+    {
+        "id": "function_builder",
+        "title": "Function Builder",
+        "description": "Finished Module 7: Functions.",
+        "icon": "cpu",
+        "rule": "module_complete:m7",
+    },
+    {
+        "id": "quiz_ace",
+        "title": "Quiz Ace",
+        "description": "Scored 100% on 3 different lesson quizzes.",
+        "icon": "award",
+        "rule": "perfect_quizzes >= 3",
+    },
+    {
+        "id": "streak_3",
+        "title": "3-Day Momentum",
+        "description": "Kept up a 3-day learning streak.",
+        "icon": "flame",
+        "rule": "streak >= 3",
+    },
+    {
+        "id": "beginner_graduate",
+        "title": "Python Beginner Graduate",
+        "description": "Completed Modules 1 through 5 (all Beginner modules)!",
+        "icon": "graduation-cap",
+        "rule": "beginner_modules_complete",
+    },
+    {
+        "id": "python_hero",
+        "title": "Python Zero to Hero",
+        "description": "Completed all 10 modules of the curriculum!",
+        "icon": "trophy",
+        "rule": "all_modules_complete",
+    },
+]
+
+PRACTICE_CHALLENGES = [
+    {
+        "id": "ch-1",
+        "title": "Greeting Card Maker",
+        "difficulty": "Beginner",
+        "module": "Module 2: Fundamentals",
+        "xp": 40,
+        "description": "Ask for a friend's name or use name = 'Maya' and age = 22, then print 'Happy 22nd Birthday, Maya!' using an f-string.",
+        "starter_code": "name = 'Maya'\nage = 22\n# Print: Happy 22nd Birthday, Maya!\n",
+        "solution_code": "name = 'Maya'\nage = 22\nprint(f'Happy {age}nd Birthday, {name}!')",
+        "expected_stdout_contains": ["Happy 22nd Birthday, Maya!"],
+        "hint": "Use print(f'Happy {age}nd Birthday, {name}!')",
+    },
+    {
+        "id": "ch-2",
+        "title": "Even or Odd Checker",
+        "difficulty": "Beginner",
+        "module": "Module 4: Conditionals",
+        "xp": 50,
+        "description": "Write a function check_even(n) that prints 'Even' if n is divisible by 2, else 'Odd'. Call it with 14 and 9.",
+        "starter_code": "def check_even(n):\n    # Your if/else here\n    pass\n\ncheck_even(14)\ncheck_even(9)",
+        "solution_code": "def check_even(n):\n    if n % 2 == 0:\n        print('Even')\n    else:\n        print('Odd')\n\ncheck_even(14)\ncheck_even(9)",
+        "expected_stdout_contains": ["Even", "Odd"],
+        "hint": "Use n % 2 == 0 inside your if condition.",
+    },
+    {
+        "id": "ch-3",
+        "title": "Sum of 1 to 10",
+        "difficulty": "Beginner",
+        "module": "Module 5: Loops",
+        "xp": 50,
+        "description": "Use a for loop with range(1, 11) to add all numbers from 1 to 10 and print the final sum (55).",
+        "starter_code": "total = 0\n# Loop from 1 to 10 and add to total\nprint(total)",
+        "solution_code": "total = 0\nfor num in range(1, 11):\n    total += num\nprint(total)",
+        "expected_stdout_contains": ["55"],
+        "hint": "Inside `for num in range(1, 11):`, write `total += num`.",
+    },
+    {
+        "id": "ch-4",
+        "title": "Shopping Cart Total",
+        "difficulty": "Intermediate",
+        "module": "Module 6: Data Structures",
+        "xp": 60,
+        "description": "Given prices = {'apple': 1.5, 'bread': 2.5, 'milk': 3.0}, compute the total cost of all items and print it (7.0).",
+        "starter_code": "prices = {'apple': 1.5, 'bread': 2.5, 'milk': 3.0}\n# Print sum of values\n",
+        "solution_code": "prices = {'apple': 1.5, 'bread': 2.5, 'milk': 3.0}\nprint(sum(prices.values()))",
+        "expected_stdout_contains": ["7.0"],
+        "hint": "Call sum(prices.values()).",
+    },
+    {
+        "id": "ch-5",
+        "title": "Vowel Counter",
+        "difficulty": "Intermediate",
+        "module": "Module 7: Functions",
+        "xp": 70,
+        "description": "Write count_vowels(text) that returns how many vowels (a, e, i, o, u) appear in text. Print count_vowels('Python Learning') (should be 4).",
+        "starter_code": "def count_vowels(text):\n    count = 0\n    for ch in text.lower():\n        if ch in 'aeiou':\n            count += 1\n    return count\n\nprint(count_vowels('Python Learning'))",
+        "solution_code": "def count_vowels(text):\n    count = 0\n    for ch in text.lower():\n        if ch in 'aeiou':\n            count += 1\n    return count\n\nprint(count_vowels('Python Learning'))",
+        "expected_stdout_contains": ["4"],
+        "hint": "Click Run or try passing your own words into count_vowels()!",
+    },
+    {
+        "id": "ch-6",
+        "title": "Word Frequency Counter",
+        "difficulty": "Intermediate",
+        "module": "Module 8: Strings & Advanced",
+        "xp": 80,
+        "description": "Count how many times each word appears in 'code learn code python learn code' using a dictionary, and print the count for 'code' (3).",
+        "starter_code": "text = 'code learn code python learn code'\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\nprint('code count:', counts['code'])",
+        "solution_code": "text = 'code learn code python learn code'\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\nprint('code count:', counts['code'])",
+        "expected_stdout_contains": ["code count: 3"],
+        "hint": "Notice how counts.get(word, 0) + 1 handles unseen words cleanly!",
+    },
+    {
+        "id": "ch-7",
+        "title": "Mini Student Class",
+        "difficulty": "Advanced",
+        "module": "Module 9: OOP",
+        "xp": 90,
+        "description": "Create a Student class with name and score, plus a passed() method returning True if score >= 60. Print Student('Sam', 78).passed().",
+        "starter_code": "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n    def passed(self):\n        return self.score >= 60\n\ns = Student('Sam', 78)\nprint(s.passed())",
+        "solution_code": "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n    def passed(self):\n        return self.score >= 60\n\ns = Student('Sam', 78)\nprint(s.passed())",
+        "hint": "Run it and also test with a score below 60!",
+        "expected_stdout_contains": ["True"],
+    },
+]
