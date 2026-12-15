@@ -55,6 +55,10 @@ def create_app() -> FastAPI:
     def index() -> FileResponse:
         return FileResponse(str(FRONTEND_DIR / "index.html"))
 
+    @app.get("/og-preview.png")
+    def og_preview() -> FileResponse:
+        return FileResponse(str(FRONTEND_DIR / "og-preview.png"), media_type="image/png")
+
     @app.get("/{full_path:path}")
     def spa_fallback(full_path: str) -> FileResponse:
         if full_path.startswith("api/"):
